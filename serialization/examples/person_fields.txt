@@ -1,0 +1,3 @@
+weight = 20.5
+name = "Winnie the Pooh"
+age = 7
