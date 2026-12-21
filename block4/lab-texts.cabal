@@ -1,0 +1,51 @@
+cabal-version: 2.4
+name:          lab-texts
+version:       0.1.0.0
+build-type:    Simple
+
+common shared
+  default-language: Haskell2010
+  ghc-options:      -Wall
+
+library
+  import:          shared
+  hs-source-dirs:  src
+  exposed-modules: Texts
+  build-depends:   base >=4 && <5, bytestring, regex-pcre-builtin
+
+executable count-lt
+  import:         shared
+  hs-source-dirs: app
+  main-is:        CountLt.hs
+  build-depends:  base, bytestring, lab-texts
+
+executable every-third
+  import:         shared
+  hs-source-dirs: app
+  main-is:        EveryThird.hs
+  build-depends:  base, bytestring, lab-texts
+
+executable extract-urls
+  import:         shared
+  hs-source-dirs: app
+  main-is:        ExtractUrls.hs
+  build-depends:  base, bytestring, lab-texts
+
+executable extract-headers
+  import:         shared
+  hs-source-dirs: app
+  main-is:        ExtractHeaders.hs
+  build-depends:  base, bytestring, lab-texts
+
+executable to-cp866
+  import:         shared
+  hs-source-dirs: app
+  main-is:        ToCp866.hs
+  build-depends:  base, lab-texts
+
+test-suite texts-test
+  import:         shared
+  type:           exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is:        Spec.hs
+  build-depends:  base, bytestring, text, directory, lab-texts
